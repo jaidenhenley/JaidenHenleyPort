@@ -45,6 +45,11 @@ export interface CaseStudyCta {
 	href: string;
 }
 
+// External CTAs open in a new tab; on-site ones (like /contact) stay in this one.
+export function linkTarget(href: string) {
+	return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+}
+
 export interface CaseStudyScreen {
 	image: ImageMetadata;
 	imageAlt: string;
@@ -567,13 +572,14 @@ export const caseStudies: Record<string, CaseStudy> = {
 		tech: 'Firebase and Foundation Models',
 		status: 'In development',
 		lead: 'A civic app for Detroit neighborhoods that turns short resident observations into shareable story cards, built end to end as the sole iOS engineer.',
-		primaryCta: { label: 'Try on TestFlight', href: 'https://testflight.apple.com/join/rh7Ybt7K' },
-		secondaryCta: { label: 'Source', href: 'https://github.com/jaidenhenley' },
+		primaryCta: { label: 'Request a demo', href: '/contact' },
+		secondaryCta: { label: 'All case studies', href: '/case-studies' },
 		hero: commonsightHero,
 		heroAlt: 'CommonSight app icon',
 		overview: [
 			'CommonSight helps Detroit neighborhoods document issues and organize around them. Residents log what they see, the app maps it, and an on-device model turns clusters of observations into story cards with context and a call to action.',
 			'I joined a codebase someone else had started and took over the full iOS layer: Firebase Auth, a Firestore schema scoped per neighborhood, Cloud Messaging for coalitions, MapKit, and the Foundation Models flow. Most of it was new to me going in.',
+			'I later led the move from Firebase to Supabase: rewriting auth, designing the Postgres schema, and writing row level security policies, then polished the build for a conference demo.',
 		],
 		problem: {
 			intro:

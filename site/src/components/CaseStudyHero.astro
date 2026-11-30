@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import type { CaseStudy } from '../data/case-studies';
+import { linkTarget, type CaseStudy } from '../data/case-studies';
 
 interface Props {
 	title: string;
@@ -40,12 +40,12 @@ const iconName = `icon-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 						/>
 					</a>
 				) : (
-					<a class="btn btn-primary" href={study.primaryCta.href} target="_blank" rel="noopener noreferrer">
+					<a class="btn btn-primary" href={study.primaryCta.href} {...linkTarget(study.primaryCta.href)}>
 						{study.primaryCta.label}
 					</a>
 				)
 			}
-			<a class="btn btn-secondary" href={study.secondaryCta.href} target="_blank" rel="noopener noreferrer">
+			<a class="btn btn-secondary" href={study.secondaryCta.href} {...linkTarget(study.secondaryCta.href)}>
 				{study.secondaryCta.label}
 			</a>
 		</div>
