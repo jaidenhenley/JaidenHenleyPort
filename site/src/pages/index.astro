@@ -7,16 +7,29 @@ import portrait from '../assets/images/pic08.jpeg';
 // out of sync with the case study index.
 import { featuredProjects } from '../data/projects';
 
-// Client work under NDA: the client may be named, but keep the rest to platform,
-// sector, and stack. Anything about what the app does stays off the public site.
-const currentWork = {
-	title: 'Henry Ford Health',
-	status: 'In progress',
-	description:
-		'Immersive clinical training for Apple Vision Pro. visionOS developer on a peer team at the MSU Apple Developer Academy.',
-	tags: ['RealityKit', 'ARKit', 'Reality Composer Pro', 'visionOS'],
-	stat: { value: '1 of 25', label: 'selected for the 2026–2027 Renaissance cohort' },
-};
+// Henry Ford Health is client work under NDA: the client may be named, but keep
+// the rest to platform, sector, and stack. Anything about what the app does stays
+// off the public site. CloudCards copy stays within what the resume already says.
+const currentWork = [
+	{
+		title: 'Henry Ford Health',
+		status: 'In progress',
+		description:
+			'Immersive clinical training for Apple Vision Pro. visionOS developer on a peer team at the MSU Apple Developer Academy.',
+		tags: ['RealityKit', 'ARKit', 'Reality Composer Pro', 'visionOS'],
+		stat: { value: '1 of 25', label: 'selected for the 2026–2027 Renaissance cohort' },
+		icon: 'vision',
+	},
+	{
+		title: 'CloudCards',
+		status: 'In progress',
+		description:
+			"Native iOS app for a digital business card platform. Leading the iOS build, with a SwiftUI design system ported from the client's web app.",
+		tags: ['SwiftUI', 'App Clips', 'NFC', 'QR sharing'],
+		stat: { value: 'Web → iOS', label: "SwiftUI design system ported from the client's web app" },
+		icon: 'card',
+	},
+];
 
 const skillGroups = [
 	{ label: 'Languages', items: ['Swift', 'Python', 'Kotlin', 'JavaScript'] },
@@ -141,39 +154,58 @@ const testimonials = [
 
 	<section class="now" id="current-work" aria-labelledby="now-title">
 		<div class="now-container">
-			<p class="now-eyebrow">Current focus</p>
-			<article class="now-card">
-				<div class="now-icon" aria-hidden="true">
-					<svg
-						width="48"
-						height="48"
-						viewBox="0 0 48 48"
-						fill="none"
-						stroke="#FFFFFF"
-						stroke-width="2.5"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						><path
-							d="M6 20c0-5 4-8 9-8h18c5 0 9 3 9 8v6c0 5-3 9-8 9-4 0-6-2-8-5h-4c-2 3-4 5-8 5-5 0-8-4-8-9z"
-						></path><path d="M24 30v-2"></path></svg
-					>
-				</div>
-				<div class="now-body">
-					<div class="now-title-row">
-						<h2 id="now-title">{currentWork.title}</h2>
-						<span class="now-pill"><span class="now-dot" aria-hidden="true"></span>{currentWork.status}</span>
-					</div>
-					<p class="now-description">{currentWork.description}</p>
-					<ul class="now-tags">
-						{currentWork.tags.map((tag) => <li>{tag}</li>)}
-					</ul>
-				</div>
-				<div class="now-stat">
-					<p class="now-stat-value">{currentWork.stat.value}</p>
-					<p class="now-stat-label">{currentWork.stat.label}</p>
-				</div>
-			</article>
-			<p class="now-footnote">Project details are confidential.</p>
+			<p class="now-eyebrow" id="now-title">Current focus</p>
+			{
+				currentWork.map((work) => (
+					<article class="now-card">
+						<div class="now-icon" aria-hidden="true">
+							<svg
+								width="48"
+								height="48"
+								viewBox="0 0 48 48"
+								fill="none"
+								stroke="#FFFFFF"
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							>
+								{work.icon === 'vision' ? (
+									<>
+										<path d="M6 20c0-5 4-8 9-8h18c5 0 9 3 9 8v6c0 5-3 9-8 9-4 0-6-2-8-5h-4c-2 3-4 5-8 5-5 0-8-4-8-9z" />
+										<path d="M24 30v-2" />
+									</>
+								) : (
+									<>
+										<rect x="5" y="11" width="38" height="26" rx="5" />
+										<circle cx="15" cy="21" r="3.5" />
+										<path d="M9.5 31c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5" />
+										<path d="M26 20h11" />
+										<path d="M26 26h7" />
+									</>
+								)}
+							</svg>
+						</div>
+						<div class="now-body">
+							<div class="now-title-row">
+								<h2>{work.title}</h2>
+								<span class="now-pill">
+									<span class="now-dot" aria-hidden="true" />
+									{work.status}
+								</span>
+							</div>
+							<p class="now-description">{work.description}</p>
+							<ul class="now-tags">
+								{work.tags.map((tag) => <li>{tag}</li>)}
+							</ul>
+						</div>
+						<div class="now-stat">
+							<p class="now-stat-value">{work.stat.value}</p>
+							<p class="now-stat-label">{work.stat.label}</p>
+						</div>
+					</article>
+				))
+			}
+			<p class="now-footnote">Henry Ford Health project details are confidential.</p>
 		</div>
 	</section>
 
@@ -500,7 +532,7 @@ const testimonials = [
 
 	.now-stat {
 		display: flex;
-		flex: 0 1 220px;
+		flex: 0 1 240px;
 		flex-direction: column;
 		gap: 6px;
 		min-width: 180px;
@@ -510,6 +542,7 @@ const testimonials = [
 
 	.now-stat-value {
 		margin: 0;
+		white-space: nowrap;
 		font-size: 40px;
 		font-weight: 700;
 		line-height: 1;
