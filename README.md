@@ -40,7 +40,6 @@ site/                     the Astro app
     styles/               design tokens and motion
   public/                 copied as-is: CNAME, resume PDF, videos, analytics
 images/                   original source art, not published
-.github/workflows/        deploy to GitHub Pages
 ```
 
 ## How the case studies work
