@@ -1,0 +1,68 @@
+---
+/**
+ * iPad Pro 13-inch frame drawn in CSS, because the MIT licensed frame set that
+ * PhoneFrame uses has no iPad. Proportions come from the device's published
+ * size (281.6 x 215.5 mm) and its 2752 x 2064 display at 264 ppi, so captures
+ * taken on that iPad land 1:1 in the screen.
+ */
+interface Props {
+	orientation?: 'landscape' | 'portrait';
+	class?: string;
+}
+
+const { orientation = 'landscape', class: className } = Astro.props;
+---
+
+<div class:list={['tablet', orientation, className]}>
+	<div class="body">
+		<div class="screen">
+			<slot />
+		</div>
+	</div>
+</div>
+
+<style>
+	.tablet {
+		width: 100%;
+		container-type: inline-size;
+		filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.24));
+	}
+
+	/* cqw is a share of the device width, so the bezel and both corner radii keep
+	   their real proportions at any size. */
+	.landscape {
+		--bezel: 3cqw;
+		--screen-radius: 2cqw;
+		--ratio: 2752 / 2064;
+	}
+
+	.portrait {
+		--bezel: 3.9cqw;
+		--screen-radius: 2.7cqw;
+		--ratio: 2064 / 2752;
+	}
+
+	.body {
+		padding: var(--bezel);
+		border-radius: calc(var(--bezel) + var(--screen-radius));
+		background: #0b0b0c;
+		box-shadow:
+			inset 0 0 0 1px #6d6e72,
+			inset 0 0 0 2px #1d1d1f;
+	}
+
+	.screen {
+		aspect-ratio: var(--ratio);
+		overflow: hidden;
+		border-radius: var(--screen-radius);
+		background: #000;
+	}
+
+	.screen :global(img),
+	.screen :global(video) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+</style>

@@ -29,7 +29,7 @@ export const projects: Project[] = [
 		slug: 'cognition-daily',
 		title: 'Cognition Daily',
 		summary:
-			'A free brain health app built to HIPAA standards, pairing validated clinical screeners with Apple Health data in a single Brain Health Score.',
+			'A free brain health app for iPhone and iPad, built to HIPAA standards, pairing validated clinical screeners with Apple Health data in a single Brain Health Score.',
 		cover: cognitionCover,
 		coverAlt: 'Cognition Daily app icon',
 		tags: ['SwiftUI', 'HealthKit', 'Supabase', 'Swift Testing'],

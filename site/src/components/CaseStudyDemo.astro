@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 import PhoneFrame from './PhoneFrame.astro';
+import TabletFrame from './TabletFrame.astro';
 import type { CaseStudyDemo } from '../data/case-studies';
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 
 const { title, demo } = Astro.props;
 const isPhone = demo.aspect === 'phone';
+const Frame = isPhone ? PhoneFrame : TabletFrame;
 
 // With a poster, nothing but that still loads until the viewer presses play.
 // Without one, metadata alone is fetched so the browser can show the first frame.
@@ -22,8 +24,8 @@ const preload = poster ? 'none' : 'metadata';
 <section class:list={['demo', isPhone ? 'is-phone' : 'is-wide']}>
 	<div class="media">
 		{
-			isPhone ? (
-				<PhoneFrame>
+			demo.aspect !== 'wide' ? (
+				<Frame>
 					<video
 						src={demo.video}
 						poster={poster?.src}
@@ -32,7 +34,7 @@ const preload = poster ? 'none' : 'metadata';
 						playsinline
 						aria-label={`${title} demo video`}
 					/>
-				</PhoneFrame>
+				</Frame>
 			) : (
 				<div class="wide-frame">
 					<video
@@ -69,7 +71,7 @@ const preload = poster ? 'none' : 'metadata';
 		gap: 32px;
 	}
 
-	/* A 16:9 demo has no screenshot to match, so it takes the full column. */
+	/* An iPad or 16:9 demo has no screenshot to match, so it takes the full column. */
 	.is-wide {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 28px;

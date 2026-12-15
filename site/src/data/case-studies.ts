@@ -7,6 +7,10 @@ import cognitionTrackers from '../assets/images/CognitionDailyTrackers.png';
 import cognitionConsent from '../assets/images/CognitionDailyConsent.png';
 import cognitionScreener from '../assets/images/CognitionDailyScreener.png';
 import cognitionTyping from '../assets/images/CognitionDailyTyping.png';
+import cognitionPadSimple from '../assets/images/CognitionDailyPadSimple.png';
+import cognitionPadSideBySide from '../assets/images/CognitionDailyPadSideBySide.png';
+import cognitionPadChoice from '../assets/images/CognitionDailyPadChoice.png';
+import cognitionPadDiet from '../assets/images/CognitionDailyPadDiet.png';
 
 import coastcastHero from '../assets/icons/coastcast.png';
 import coastcastHome from '../assets/images/CoastCastHome.png';
@@ -62,10 +66,21 @@ export interface CaseStudyDemo {
 	video: string;
 	/** Omit when no still is distinct from the hero art; the first frame is used instead. */
 	poster?: ImageMetadata;
-	/** phone renders inside an iPhone bezel, wide renders in a 16:9 frame. */
-	aspect: 'phone' | 'wide';
+	/** phone renders inside an iPhone bezel, tablet in a landscape iPad, wide in a 16:9 frame. */
+	aspect: 'phone' | 'tablet' | 'wide';
 	heading: string;
 	body: string;
+}
+
+/** A later release with a story of its own. Screens are landscape iPad captures. */
+export interface CaseStudyUpdate {
+	/** Short name for the sidebar links. */
+	navLabel: string;
+	title: string;
+	intro: string[];
+	screens: CaseStudyScreen[];
+	decisions: { term: string; body: string }[];
+	closing: string;
 }
 
 export interface CaseStudy {
@@ -82,6 +97,7 @@ export interface CaseStudy {
 	problem: { intro: string; points: [string, string, string] };
 	approach: { title: string; body: string }[];
 	highlights: { term: string; body: string }[];
+	update?: CaseStudyUpdate;
 	/** Omitted while a study is still waiting on device screenshots. */
 	screens?: CaseStudyScreen[];
 	demo?: CaseStudyDemo;
@@ -110,7 +126,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 		heroAlt: 'Cognition Daily app icon',
 		overview: [
 			'Cognition Daily helps people build and keep the everyday habits that support brain health. You track physical activity, diet, sleep, mindfulness, and social connection, play cognitive games, and take screening tools at your own pace. All of it rolls up into a single Brain Health Score with a breakdown by pillar, so the daily choices that matter show up in one place instead of across five different apps.',
-			'I am the sole developer and designer. Over four months I built every screen, every service, and every piece of the data layer. What I did not own was the medicine. A medical research team owned instrument selection, question wording, and scoring validity, and my job was to implement their work exactly rather than improve on it. That split defines the project. It is the first app I have built where the constraints came from outside the code, and where being right mattered more than being clever.',
+			'I am the sole iOS developer and designer. The web app came first, so the work was adapting it into a native app rather than starting from a blank page. Since June 2026 I have built every screen, every service, and every piece of the data layer on iOS. What I did not own was the medicine. A medical research team owned instrument selection, question wording, and scoring validity, and my job was to implement their work exactly rather than improve on it. That split defines the project. It is the first app I have built where the constraints came from outside the code, and where being right mattered more than being clever.',
 		],
 		problem: {
 			intro:
@@ -128,7 +144,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 			},
 			{
 				title: 'Debug without ever printing the data',
-				body: 'Losing print debugging on the data that matters most sounds small and is not. I leaned on tests instead, sixty five suites written in Swift Testing that exercise scoring, health imports, and purging against synthetic inputs. When something broke, the fix came from reproducing it in a test with fake data, never from logging a real user\u2019s answers to the console.',
+				body: 'Losing print debugging on the data that matters most sounds small and is not. I leaned on tests instead, more than twelve hundred of them across ninety nine files, written in Swift Testing, that exercise scoring, health imports, and purging against synthetic inputs. When something broke, the fix came from reproducing it in a test with fake data, never from logging a real user\u2019s answers to the console.',
 			},
 			{
 				title: 'Read from Apple Health, never write, never forward',
@@ -158,19 +174,73 @@ export const caseStudies: Record<string, CaseStudy> = {
 			},
 			{
 				term: 'Modern concurrency under isolation',
-				body: 'Thirty six observable models and forty four files under actor or main actor isolation, with async await throughout and no completion handlers or dispatch queues anywhere. Weekly pillar scores are fetched concurrently and composed into one dashboard state, so a slow pillar does not serialize behind the others.',
+				body: 'Forty six observable models and fifty nine files under actor or main actor isolation, with async await throughout, no completion handlers, and a single dispatch queue that Apple\u2019s network monitor requires. Weekly pillar scores are fetched concurrently and composed into one dashboard state, so a slow pillar does not serialize behind the others.',
 			},
 			{
 				term: 'Accessibility as part of the instrument',
 				body: 'Dynamic Type is supported across the app and OpenDyslexic is available as a font preference. Inter and Merriweather are bundled deliberately rather than substituted with system fonts, because in an app that asks people to read carefully and answer honestly, legibility is part of the measurement.',
 			},
 		],
+		update: {
+			navLabel: 'Version 1.2',
+			title: 'Version 1.2: designing for iPad',
+			intro: [
+				'Version 1.2 brought the whole app to iPad in December 2026. I had already designed and built the layout most iPad apps use, with a sidebar and two columns. Then the project\u2019s director asked for a layout choice with older users in mind, and the question changed from how much fits on the screen to how much someone has to sort through before they know what to do next.',
+				'My answer was two layouts with plain names. Simple puts one thing under another. Side by side shows more at once.',
+			],
+			screens: [
+				{
+					image: cognitionPadSimple,
+					imageAlt: 'Simple layout on iPad: one column with the Today card and a grid of nine large buttons, and no sidebar',
+					caption: 'Simple',
+					body: 'One column, no sidebar, and every section opened from the dashboard.',
+				},
+				{
+					image: cognitionPadSideBySide,
+					imageAlt: 'Side by side layout on iPad: a sidebar, the Today card, and the Brain Health Score and trend in a second column',
+					caption: 'Side by side',
+					body: 'A sidebar and a second column, for people who want more in view.',
+				},
+				{
+					image: cognitionPadChoice,
+					imageAlt: 'Choose your dashboard layout screen with a small preview of each layout and Simple already selected',
+					caption: 'Asked once',
+					body: 'A picture of each layout, with Simple already selected.',
+				},
+				{
+					image: cognitionPadDiet,
+					imageAlt: 'Diet tracker on iPad with a line chart of the last eight weeks and page buttons at the bottom',
+					caption: 'Weekly charts',
+					body: 'Each tracker now shows the last eight weeks.',
+				},
+			],
+			decisions: [
+				{
+					term: 'Make the calm layout the default',
+					body: 'Simple is selected when the question appears, so someone who taps Continue without reading gets the easier screen. Anyone who wants more can choose it.',
+				},
+				{
+					term: 'Remove navigation, not features',
+					body: 'Simple has no tab bar and no sidebar. Games, trackers, tests, tools, and resources open from one grid on the dashboard, and a Back button leads home. It follows the web dashboard, so people who started on the website already know their way around.',
+				},
+				{
+					term: 'Ask once, with pictures',
+					body: 'The first launch on iPad shows a small drawing of each layout instead of describing it in settings language. The answer can be changed at any time in Profile Preferences.',
+				},
+				{
+					term: 'Let the window decide the columns',
+					body: 'Side by side shows two columns only when the window is wide enough for them, and drops to one when it is not. The cards keep their state as the window is resized, because the layout around them changes and the cards themselves are not rebuilt.',
+				},
+			],
+			closing:
+				'The director reviewed screenshots of both and liked Simple as the default, so that is how it shipped. The same release added the Today card, which adapts the web app\u2019s redesigned dashboard to put progress, the next activity, and anything due in one place.',
+		},
 		screens: [
 			{
 				image: cognitionDashboard,
-				imageAlt: 'Cognition Daily dashboard with daily progress, a due screening, and the Brain Health Score',
+				imageAlt: 'Cognition Daily dashboard with the Today card showing daily progress, the next activity, and a due screening',
 				caption: 'Dashboard',
-				body: 'Due screenings, today’s progress, and the Brain Health Score in one place.',
+				body: 'The Today card gathers progress, the next activity, and anything due.',
 			},
 			{
 				image: cognitionTrend,
@@ -204,14 +274,14 @@ export const caseStudies: Record<string, CaseStudy> = {
 			},
 		],
 		demo: {
-			video: '/videos/CognitionDailyDemo-web.mp4',
-			poster: cognitionDashboard,
-			aspect: 'phone',
-			heading: 'From habit to score',
-			body: 'Logging a day of tracking, playing through a game, and watching both land in the Brain Health Score on the dashboard.',
+			video: '/videos/CognitionDaily12Demo-web.mp4',
+			poster: cognitionPadSideBySide,
+			aspect: 'tablet',
+			heading: 'One question, two layouts',
+			body: 'Version 1.2 on iPad, recorded with a demo account. First the Simple layout, down to the weekly chart in the Diet tracker. Then Side by side, with sleep and activity compared on the trend.',
 		},
-		role: 'Sole developer and designer, clinically supervised',
-		timeline: 'Jun 2026 to Sep 2026',
+		role: 'Sole iOS developer and designer, adapting an existing web app, clinically supervised',
+		timeline: 'Jun 2026 to Present',
 		platform: 'iPhone and iPad',
 		stack: ['SwiftUI', 'Swift Concurrency', 'Observation', 'HealthKit', 'Supabase', 'Keychain Services', 'Sign in with Apple', 'Swift Charts', 'Swift Testing'],
 		stats: [
