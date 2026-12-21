@@ -512,7 +512,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 			body: 'Pasted notes draft in the background, every card opens the passage it came from, and the quiz explains each answer. Recorded on the simulator, with drafting sped up.',
 		},
 		role: 'iOS developer, solo',
-		timeline: 'Dec 2025 to Nov 2026',
+		timeline: 'Nov 2025 to Nov 2026',
 		platform: 'iPhone and iPad',
 		stack: ['SwiftUI', 'Foundation Models', 'Private Cloud Compute', 'StoreKit 2', 'App Attest', 'VisionKit', 'PDFKit', 'Claude Haiku', 'Cloudflare Workers'],
 		stats: [
