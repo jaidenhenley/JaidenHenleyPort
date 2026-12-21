@@ -308,7 +308,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 		},
 		secondaryCta: {
 			label: 'Source',
-			href: 'https://github.com/jaidenhenley/Swift-MichiganAPIWeather',
+			href: 'https://github.com/jaidenhenley/CoastCast-iOS',
 		},
 		hero: coastcastHero,
 		heroAlt: 'CoastCast app icon',

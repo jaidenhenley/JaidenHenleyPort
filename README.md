@@ -4,6 +4,8 @@ A personal portfolio built to showcase my iOS projects, case studies, and the wo
 
 [View live portfolio](https://jaidenhenley.com)
 
+![Portfolio home page](docs/screenshots/home.jpg)
+
 ## Stack
 
 Astro 5, TypeScript, and plain CSS. No UI framework and no CSS framework. The site is fully static and ships almost no JavaScript: only a small scroll-animation controller, the theme toggle, and analytics.
